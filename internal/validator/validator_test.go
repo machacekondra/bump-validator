@@ -1,4 +1,4 @@
-package main
+package validator
 
 import (
 	"bytes"
@@ -44,7 +44,7 @@ func TestValidatorRunsCleanTestForRootReactor(t *testing.T) {
 		}
 	})
 	var stdout, stderr bytes.Buffer
-	if status := run(context.Background(), nil, &stdout, &stderr); status != 0 {
+	if status := Run(context.Background(), nil, &stdout, &stderr); status != 0 {
 		t.Fatalf("validator exited %d\n%s\n%s", status, &stdout, &stderr)
 	}
 	if !strings.Contains(stdout.String(), "-f\npom.xml\nclean\ntest\n") {

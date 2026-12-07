@@ -25,7 +25,7 @@ Repair uses compiler errors from Java files in the checkout. Each retry uses the
 
 ## Install
 
-From this directory, run `go install .` with Go 1.22 or later and put the installed binary on your `PATH`. The validator uses Git, the JDK required by the project, and the project's Maven wrapper or a `mvn` installation. It supports Linux and macOS.
+From the project root, run `go install ./cmd/bump-validator` with Go 1.22 or later and put the installed binary on your `PATH`. The validator uses Git, the JDK required by the project, and the project's Maven wrapper or a `mvn` installation. It supports Linux and macOS.
 
 ## Validate a bump
 
@@ -68,3 +68,7 @@ bump-validator --repair --base origin/main --max-attempts 3 -- -Pci
 The configured model receives the compiler errors, affected Java source, POM changes, and available API signatures. The tool applies exact text edits to the Java files identified by Maven and runs `clean test` again. New compiler errors feed the next attempt, up to three proposals by default. A passing build leaves the validated edits in the working tree. If the repair fails, the tool restores the source files it changed, including pre-existing local edits. Maven failures without repairable source diagnostics are reported from the build log.
 
 Repair mode prints an artifacts directory containing the first build log and each attempt's prompt, response, source snapshots, patch diff, and build log when that attempt applied a patch.
+
+## Development
+
+`cmd/bump-validator` contains the executable entry point. The implementation and its tests live in `internal/validator`. Run `go test ./...` from the project root.
